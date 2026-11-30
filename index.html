@@ -143,6 +143,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 
 /* PRODUTOS */
 .ship-note{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.natal-banner{background:var(--f-chai);color:#fff;text-align:center;padding:10px 16px;font-size:.95rem;font-weight:600}.natal-banner a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}
 .chip{font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--sunk);color:var(--ink)}
 .chip.olive{background:color-mix(in srgb,var(--olive) 16%,transparent);color:var(--olive)}
 .flavors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -391,6 +392,7 @@ form.fields .full{grid-column:1/-1}
     <a class="btn btn-primary" href="#produtos" style="padding:10px 18px;font-size:.92rem">Encomendar</a>
   </div>
 </nav>
+<div class="natal-banner" id="natal-banner"><span>Este Natal, oferece o Algarve. Pack Premium com 10% de desconto e infusor e vagens de alfarroba oferecidos, até 15 de dezembro.</span><a href="#produtos">Ver o pack</a></div>
 
 <header class="hero" id="topo">
   <div class="wrap">
@@ -517,6 +519,30 @@ form.fields .full{grid-column:1/-1}
       </div>
     </div>
     <div class="flavors" id="flavors">
+    <article class="flavor feature" style="--c:var(--f-chai)">
+      <div class="pouch"><svg viewBox="0 0 100 140" aria-hidden="true">
+    <path d="M18 18h64l6 112H12z" fill="var(--c)"/>
+    <path d="M18 18h64l1 10H17z" fill="var(--ink)" opacity=".18"/>
+    <rect x="26" y="58" width="48" height="44" rx="4" fill="var(--surface)"/>
+    <path d="M36 92c2-12 8-22 24-26 1 1 1 2 0 3-11 4-16 11-18 23-2 1-5 1-6 0z" fill="var(--c)"/>
+    <rect x="32" y="66" width="36" height="4" rx="2" fill="var(--c)" opacity=".5"/>
+  </svg></div>
+      <div class="body">
+        <span class="tag">Natal · −10%</span>
+        <h3>Pack Premium</h3>
+        <p>Os 4 sabores em sacos de 220 g (Original, Alecrim, Hortelã-pimenta e Laranja) e o novo Chai. Com 10% de desconto sobre os produtos avulso (41,40 €). Oferecemos um infusor e vagens de alfarroba algarvia. Encomendas até 15 de dezembro.</p>
+      </div>
+      <ul class="formats">
+        <li>
+            <span class="fn">4 sacos 220 g + Chai<span class="fp">37,00&nbsp;€</span></span>
+            <span class="stepper" data-key="pack|pack">
+              <button type="button" data-d="-1" aria-label="Menos Pack Premium" disabled="">−</button>
+              <output>0</output>
+              <button type="button" data-d="1" aria-label="Mais Pack Premium">+</button>
+            </span>
+          </li>
+      </ul>
+    </article>
     <article class="flavor" style="--c:var(--f-original)">
       <div class="pouch ph ph-p-original" role="img" aria-label="Embalagem Alkarub Original"></div>
       <div class="body">
@@ -845,6 +871,7 @@ form.fields .full{grid-column:1/-1}
     <details><summary>Como funciona a encomenda?</summary><p>Escolhes os produtos, envias o pedido e respondemos por e-mail a confirmar a disponibilidade e com as instruções de pagamento. Não pagas nada no site.</p></details>
     <details><summary>Quanto tempo demora?</summary><p>A Alkarub é feita em pequenos lotes. Depois de recebermos o pagamento, enviamos pelos CTT em 4 a 5 dias úteis.</p></details>
     <details><summary>Quanto custam os portes?</summary><p>Em Portugal, os portes são de 5 €, grátis a partir de 30 € de compras. Para a Europa, os portes são de 15 €, grátis a partir de 150 € de compras.</p></details>
+    <details><summary>Até quando posso encomendar para o Natal?</summary><p>O Pack Premium encomenda-se até 15 de dezembro. A última data de envio antes do Natal é 20 de dezembro.</p></details>
     <details><summary>A alfarroba tem benefícios para a saúde?</summary><p>A alfarroba é tradicionalmente usada no Mediterrâneo como alimento nutritivo: é rica em fibra e em polifenóis com propriedades antioxidantes, e é uma fonte natural de cálcio, potássio e magnésio. É também naturalmente sem cafeína e sem gluten. Estas são características nutricionais do alimento — a Alkarub não substitui aconselhamento, diagnóstico ou tratamento médico.</p></details>
     <details><summary>É biológico? Que variedades usam?</summary><p>As vagens que usamos têm certificação biológica, e estamos a trabalhar para que o chá Alkarub também venha a ter essa certificação em breve. Usamos as variedades Mulata e Preta de Lagos, endógenas do Algarve, escolhidas pela polpa abundante e pelos açúcares naturais da vagem.</p></details>
     <details><summary>O que tem cada embalagem?</summary><p>O Original é 100% alfarroba. Pode conter vestígios de frutos de casca rija. As saquetas são biodegradáveis e não têm microplástico. Guarda em local fresco e seco.</p></details>
@@ -955,6 +982,7 @@ const FORMATS = [
   { id:"220", name:"Saco 220 g" },
   { id:"tb",  name:"20 saquetas" },
   { id:"chai", name:"30 saquetas (120 g)", only:true },
+  { id:"pack", name:"4 sacos 220 g + Chai", only:true },
 ];
 
 // Preços retirados do site antigo (alkarub.pt). "provisional: true" = preço ainda por confirmar.
@@ -976,6 +1004,14 @@ const FLAVORS = [
     ingredients:"Ingredientes: alfarroba* (65%), canela (12%), gengibre (8%), cardamomo (5%), funcho (3%), cravinho (3%), pimenta preta (2%), anis-estrelado (2%). *Alfarroba do Algarve. Contém açúcares naturalmente presentes.",
     prices:{ "chai":8.80 } },
 ];
+
+const PACK = { id:"pack", name:"Pack Premium", color:"--f-chai", tag:"Natal · −10%", featured:true, formats:["pack"],
+    desc:"Os 4 sabores em sacos de 220 g (Original, Alecrim, Hortelã-pimenta e Laranja) e o novo Chai. Com 10% de desconto sobre os produtos avulso (41,40 €). Oferecemos um infusor e vagens de alfarroba algarvia. Encomendas até 15 de dezembro.",
+    prices:{ "pack":37 } };
+const NATAL_END = new Date("2026-12-16T00:00:00");
+const NATAL_ON = new Date() < NATAL_END;
+if(NATAL_ON) FLAVORS.unshift(PACK);
+else { const b=document.getElementById("natal-banner"); if(b) b.remove(); }
 
 const EXTRAS = [];   // packs e acessórios: retirados do site
 
