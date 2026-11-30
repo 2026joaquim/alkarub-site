@@ -143,7 +143,16 @@ section{padding-block:clamp(64px,9vw,112px)}
 
 /* PRODUTOS */
 .ship-note{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.natal-banner{background:var(--f-chai);color:#fff;text-align:center;padding:10px 16px;font-size:.95rem;font-weight:600}.natal-banner a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}
+#flavors{scroll-margin-top:96px}
+.natal-pop{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(58,42,24,.55)}
+.natal-pop.show{display:flex}
+.natal-card{position:relative;max-width:440px;width:100%;background:var(--surface);border-radius:20px;padding:36px 30px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);border-top:8px solid var(--f-chai)}
+.natal-card .eyebrow{color:var(--f-chai)}
+.natal-card h2{margin:10px 0 10px;font-size:clamp(1.5rem,5vw,1.9rem);line-height:1.15}
+.natal-card p{margin:0 0 18px;color:var(--ink-soft)}
+.natal-card .btn{display:block;width:100%}
+.natal-skip{margin-top:10px;background:none;border:0;color:var(--ink-soft);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:underline;padding:8px}
+.natal-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--ink-soft);cursor:pointer;padding:6px 10px}
 .chip{font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--sunk);color:var(--ink)}
 .chip.olive{background:color-mix(in srgb,var(--olive) 16%,transparent);color:var(--olive)}
 .flavors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -392,7 +401,16 @@ form.fields .full{grid-column:1/-1}
     <a class="btn btn-primary" href="#produtos" style="padding:10px 18px;font-size:.92rem">Order</a>
   </div>
 </nav>
-<div class="natal-banner" id="natal-banner"><span>This Christmas, give the Algarve. Premium Pack with 10% off and a free infuser and carob pods, until 15 December.</span><a href="#produtos">See the pack</a></div>
+<div class="natal-pop" id="natal-pop" role="dialog" aria-modal="true" aria-labelledby="natal-h" aria-label="Christmas offer">
+  <div class="natal-card">
+    <button type="button" class="natal-x" id="natal-x" aria-label="Close">×</button>
+    <span class="eyebrow">Christmas · 10% off</span>
+    <h2 id="natal-h">This Christmas, give the most original gift.</h2>
+    <p>Premium Pack: the 4 carob tea flavours and the new Chai, with a free infuser and carob pods. €37 instead of €41.40. Orders until 15 December.</p>
+    <a class="btn btn-primary" id="natal-cta" href="#flavors">I want to give the Algarve</a>
+    <button type="button" class="natal-skip" id="natal-skip">Not now</button>
+  </div>
+</div>
 
 <header class="hero" id="topo">
   <div class="wrap">
@@ -1011,7 +1029,16 @@ const PACK = { id:"pack", name:"Premium Pack", color:"--f-chai", tag:"Christmas 
 const NATAL_END = new Date("2026-12-16T00:00:00");
 const NATAL_ON = new Date() < NATAL_END;
 if(NATAL_ON) FLAVORS.unshift(PACK);
-else { const b=document.getElementById("natal-banner"); if(b) b.remove(); }
+if(!NATAL_ON){ const b=document.getElementById("natal-pop"); if(b) b.remove(); }
+else (function(){
+  const pop=document.getElementById("natal-pop"); if(!pop) return;
+  let seen=false; try{ seen=sessionStorage.getItem("natalPop")==="1"; }catch(e){}
+  const close=()=>{ pop.classList.remove("show"); try{ sessionStorage.setItem("natalPop","1"); }catch(e){} };
+  ["natal-x","natal-skip","natal-cta"].forEach(id=>document.getElementById(id).addEventListener("click",close));
+  pop.addEventListener("click",e=>{ if(e.target===pop) close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  if(!seen && !location.hash) setTimeout(()=>pop.classList.add("show"),1200);
+})();
 
 const EXTRAS = [];   // packs and accessories: removed from the site
 
