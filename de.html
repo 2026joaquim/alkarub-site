@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="/analytics.js" defer></script><meta charset="utf-8">
 <link rel="canonical" href="https://www.alkarub.pt/de.html">
 <link rel="alternate" hreflang="pt-PT" href="https://www.alkarub.pt/">
 <link rel="alternate" hreflang="en" href="https://www.alkarub.pt/en.html">
@@ -1256,6 +1257,7 @@ $("#order-form").addEventListener("submit", async e => {
   $("#done-ref").textContent = ref;
   $("#done-email").textContent = data.email;
   $("#demo-note").hidden = !demo;
+  window.alkTrack && alkTrack("generate_lead", { currency:"EUR", value:c.total, destino:dest() });
   $("#order-form-view").hidden = true; $("#order-done-view").hidden = false;
   Object.keys(cart).forEach(k=>delete cart[k]);
   form.reset(); btn.disabled = false; btn.textContent = "Bestellung absenden";
